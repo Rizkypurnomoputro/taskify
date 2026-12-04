@@ -1,31 +1,27 @@
-# 📝 Taskify — Modular To-Do App (Under Construction)
+# 📝 Taskify — Modular To-Do App
 
-Taskify adalah aplikasi To-Do sederhana berbasis **Vanilla JavaScript** yang dirancang dengan struktur modular dan prinsip _separation of concerns_. Cocok sebagai proyek pembelajaran untuk memahami DOM manipulation, localStorage, dan modularisasi JavaScript.
+Taskify is a simple **Vanilla JavaScript** to-do app with a modular structure (separation of concerns). Good for practising DOM manipulation, localStorage and ES modules.
 
-> ⚠️ **Catatan**: Project ini **belum selesai**. Fitur dasar sudah berjalan (tambah dan tampilkan task), tetapi fitur seperti hapus, edit, dan drag-and-drop **belum diimplementasikan**.
+## Features
 
----
+- Add, edit (inline), complete and delete tasks
+- Animated check mark, slide-in / slide-out transitions
+- Filters: All / Active / Done, live counter, "Clear done"
+- Drag & drop to reorder (desktop)
+- Saved in `localStorage`
+- Automatic light / dark theme, respects *reduced motion*, keyboard friendly
 
-## 🚀 Fitur Utama (Saat Ini)
-
-- Tambah task melalui input form
-- Task tersimpan di `localStorage` browser
-- Struktur folder terorganisir (modular)
-
----
-
-## 📁 Struktur Folder
+## Structure
 
 ```
 taskify/
-├── index.html          # HTML utama, di-link ke main.js
-├── style.css           # File styling utama
-├── main.js             # ENTRY POINT — menginisialisasi app
-├── README.md           # Dokumentasi proyek
-├── js/                 # Folder modul JavaScript
-│   ├── app.js          # Kontrol utama aplikasi (event handler, init)
-│   ├── storage.js      # Modul untuk simpan/muat task dari localStorage
-│   ├── dom.js          # Fungsi untuk render task ke DOM
-│   └── dragndrop.js    # (Belum selesai) Logika drag & drop task
-└── assets/             # Gambar/icon (jika diperlukan)
+├── index.html
+├── style.css
+└── js/
+    ├── app.js        # state + events
+    ├── dom.js        # render list, inline edit
+    ├── storage.js    # localStorage helpers
+    └── dragndrop.js  # drag to reorder
 ```
+
+> ES modules need a server (GitHub Pages, Live Server, `python -m http.server`) — opening `index.html` via `file://` will not load them.

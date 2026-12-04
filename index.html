@@ -3,37 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Just Plan And Do</title>
+    <meta name="description" content="Taskify – a simple, fast to-do list." />
+    <title>Taskify – Just Plan And Do</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <h1>Just Do it</h1>
+      <h1>Task<span>ify</span></h1>
+      <p>Just plan and do.</p>
     </header>
 
     <main>
-      <section class="input-section">
-        <form id="todo-form" autocomplete="off">
-          <input
-            type="text"
-            id="todo-input"
-            placeholder="Add a new task"
-            aria-label="Task input"
-            required
-          />
-          <button type="submit">Add</button>
-        </form>
-      </section>
+      <form id="todo-form" autocomplete="off">
+        <input type="text" id="todo-input" placeholder="What needs to be done?" aria-label="Task input" maxlength="120" required />
+        <button type="submit" class="primary">Add</button>
+      </form>
 
-      <section class="tasks-section">
-        <ul id="todo-list" aria-label="List of tasks">
-          <!-- Tasks will be inserted here dynamically -->
-        </ul>
-      </section>
+      <div class="toolbar">
+        <span id="count" aria-live="polite"></span>
+        <div id="filters" class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" data-filter="all">All</button>
+          <button type="button" data-filter="active">Active</button>
+          <button type="button" data-filter="done">Done</button>
+        </div>
+        <button type="button" id="clear-done" class="link" hidden>Clear done</button>
+      </div>
+
+      <ul id="todo-list" aria-label="List of tasks"></ul>
+      <p id="empty" class="empty" hidden></p>
+      <p class="hint">Double-click a task to edit · drag to reorder</p>
     </main>
 
     <footer>
-      <p>&copy; 2025 To-Do List by Rizky Purnomo(not completed yet)</p>
+      <p>&copy; 2026 Taskify by Rizky Purnomo</p>
     </footer>
 
     <script type="module" src="js/app.js"></script>

@@ -1,53 +1,52 @@
-import { saveTasks } from "./storage.js";
+// dom.js – everything that touches the task list DOM
 
-// // dom.js
-// export function renderTasks(tasks, container) {
-//   container.innerHTML = "";
-//   tasks.forEach((task, index) => {
-//     const li = document.createElement("li");
-//     li.textContent = task.title;
-//     container.appendChild(li);
-//   });
-// }
+export function renderTasks(tasks, list, { filter = "all", enterId = null } = {}) {
+  const shown = tasks.filter((t) => filter === "all" || (filter === "done") === t.done);
+  list.replaceChildren(...shown.map((t) => createItem(t, t.id === enterId)));
+}
 
-export function renderTasks(tasks, list) {
-  list.innerHTML = "";
+function createItem(task, entering) {
+  const li = document.createElement("li");
+  li.dataset.id = task.id;
+  li.draggable = true;
+  li.className = ["task", task.done && "done", entering && "enter"].filter(Boolean).join(" ");
+  li.innerHTML = `
+    <button type="button" class="check" role="checkbox" aria-checked="${task.done}" aria-label="Mark task as done">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+    </button>
+    <span class="title"></span>
+    <div class="actions">
+      <button type="button" class="edit-btn" aria-label="Edit task">✎</button>
+      <button type="button" class="delete-btn" aria-label="Delete task">✕</button>
+    </div>`;
+  li.querySelector(".title").textContent = task.title; // textContent = safe from HTML injection
+  return li;
+}
 
-  tasks.forEach((task, index) => {
-    const li = document.createElement("li");
-    li.textContent = task.title;
+// Inline editing (replaces the old prompt() popup)
+export function startEdit(li, current, onDone) {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "edit-input";
+  input.value = current;
+  input.maxLength = 120;
+  input.setAttribute("aria-label", "Edit task title");
 
-    // Container untuk tombol-tombol
-    const btnContainer = document.createElement("div");
+  li.classList.add("editing");
+  li.draggable = false;
+  li.querySelector(".title").replaceWith(input);
+  input.focus();
+  input.select();
 
-    // Tombol Edit
-    const editBtn = document.createElement("button");
-    editBtn.textContent = "Edit";
-    editBtn.className = "edit-btn";
-    editBtn.addEventListener("click", () => {
-      const newTask = prompt("Edit task:", task.title);
-      if (newTask) {
-        tasks[index].title = newTask;
-        saveTasks(tasks);
-        // Re-render the tasks after editing
-        renderTasks(tasks, list);
-      }
-    });
-
-    // Tombol Delete
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
-    deleteBtn.className = "delete-btn";
-    deleteBtn.addEventListener("click", () => {
-      tasks.splice(index, 1);
-      saveTasks(tasks);
-      renderTasks(tasks, list);
-    });
-
-    btnContainer.appendChild(editBtn);
-    btnContainer.appendChild(deleteBtn);
-
-    li.appendChild(btnContainer);
-    list.appendChild(li);
+  let finished = false;
+  const finish = (save) => {
+    if (finished) return;
+    finished = true;
+    onDone(save ? input.value.trim() : null);
+  };
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") finish(true);
+    else if (e.key === "Escape") finish(false);
   });
+  input.addEventListener("blur", () => finish(true));
 }
